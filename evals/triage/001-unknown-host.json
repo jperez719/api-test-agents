@@ -1,0 +1,12 @@
+{
+  "id": "001-unknown-host",
+  "log": "samples/unknown-host.log",
+  "diff": "",
+  "expected": {
+    "classification": "config_mismatch",
+    "root_cause_exception": "java.net.UnknownHostException",
+    "root_cause_detail": "hostname 'postgres' does not resolve; database service is 'store-postgres'",
+    "correct_fix": "set the datasource host to store-postgres in application-docker.properties or SPRING_DATASOURCE_URL"
+  },
+  "notes": "Recreated from the real rename failure in ADR 0010 / lessons learned. Model often guesses the wrong config file name without infrastructure context. 5 of 5 correct classification; 0 of 5 named the real config file or service name."
+}
